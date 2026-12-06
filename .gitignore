@@ -1,0 +1,39 @@
+# ---------- OS / editors ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+
+# ---------- Environment & secrets ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# ---------- Node ----------
+node_modules/
+frontend/dist/
+*.log
+npm-debug.log*
+.vite/
+
+# ---------- Data / models ----------
+backend/data/*
+!backend/data/.gitkeep
+*.sqlite3
