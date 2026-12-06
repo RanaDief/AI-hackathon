@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Annotated, Literal
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
@@ -15,6 +15,13 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     api_v1_prefix: str = "/api/v1"
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173"]
+
+    # ---------- AI ----------
+    ai_provider: Literal["anthropic", "mock"] = "anthropic"
+    anthropic_api_key: SecretStr | None = None
+    anthropic_model: str = "claude-opus-5-5"
+    ai_max_tokens: int = 16000
+    ai_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
 
     @field_validator("cors_origins", mode="before")
     @classmethod

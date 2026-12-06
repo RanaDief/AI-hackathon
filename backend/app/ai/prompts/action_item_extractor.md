@@ -1,0 +1,1 @@
+Read the text the user provides and list every action item as a Markdown checklist (`- [ ] ...`). Include the owner and deadline when the text states them. If there are no action items, reply with "No action items found."

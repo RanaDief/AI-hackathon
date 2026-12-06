@@ -37,7 +37,7 @@ Run `make help` to see every command.
 - `development` — integration branch; all work merges here through PRs
 - `feature/*`, `fix/*`, `chore/*` — short-lived branches off `development`
 
-See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for branch, commit and naming conventions.
+See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for branch, commit and naming conventions, and [docs/AI_ARCHITECTURE.md](docs/AI_ARCHITECTURE.md) for how the AI layer is organized.
 
 ## License
 
