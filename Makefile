@@ -4,6 +4,8 @@ BACKEND_DIR  := backend
 FRONTEND_DIR := frontend
 VENV         := $(BACKEND_DIR)/.venv
 PYTHON       := $(VENV)/bin/python
+# Override if 8000 is busy on your machine: `make dev BACKEND_PORT=8010`
+BACKEND_PORT ?= 8000
 
 .PHONY: help setup setup-backend setup-frontend dev dev-backend dev-frontend \
         test test-backend test-frontend lint lint-backend lint-frontend \
@@ -26,11 +28,11 @@ setup-frontend: ## Install frontend npm dependencies
 dev: ## Run backend and frontend together
 	@$(MAKE) -j2 dev-backend dev-frontend
 
-dev-backend: ## Run the FastAPI server with auto-reload (port 8000)
-	cd $(BACKEND_DIR) && .venv/bin/uvicorn app.main:app --reload --port 8000
+dev-backend: ## Run the FastAPI server with auto-reload (BACKEND_PORT, default 8000)
+	cd $(BACKEND_DIR) && .venv/bin/uvicorn app.main:app --reload --port $(BACKEND_PORT)
 
-dev-frontend: ## Run the Vite dev server (port 5173)
-	cd $(FRONTEND_DIR) && npm run dev
+dev-frontend: ## Run the Vite dev server (port 5173), proxying /api to the backend
+	cd $(FRONTEND_DIR) && VITE_PROXY_TARGET=http://localhost:$(BACKEND_PORT) npm run dev
 
 # ---------- Quality ----------
 test: test-backend test-frontend ## Run all tests
