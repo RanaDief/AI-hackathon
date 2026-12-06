@@ -18,18 +18,41 @@ A full-stack starter for building AI automation tools: a **FastAPI** backend wit
 
 ## Quick start
 
-Requirements: Python 3.11+, Node.js 20+.
+Requirements: Python 3.11+, Node.js 22.12+ (or 24+).
 
 ```bash
-make setup            # creates backend/.venv and installs npm packages
-cp backend/.env.example backend/.env   # then add your credentials
+make setup            # creates backend/.venv + backend/.env and installs npm packages
 make dev              # backend on :8000, frontend on :5173
 ```
 
 - UI: http://localhost:5173
 - API docs (Swagger): http://localhost:8000/docs
+- Port 8000 busy? `make dev BACKEND_PORT=8010`
+
+### AI credentials
+
+The backend calls Claude (`claude-opus-5-5`) through the official Anthropic SDK. Authenticate with either:
+
+```bash
+ant auth login                       # browser sign-in to a Claude Console account, or
+ANTHROPIC_API_KEY=...                # set in backend/.env
+```
+
+No credentials yet? Set `AI_PROVIDER=mock` in `backend/.env` to develop the UI against an offline echo provider.
+
+### Docker
+
+```bash
+make docker-up        # builds both images; UI + API on http://localhost:8080
+```
+
+The container reads `backend/.env`, so use `ANTHROPIC_API_KEY` there (an `ant auth login` profile on your machine is not visible inside the container).
 
 Run `make help` to see every command.
+
+## Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every PR and push to `development` and `main`: ruff + pytest for the backend, and ESLint + typecheck + Vitest + build for the frontend.
 
 ## Workflow
 
