@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+/* Dark mode is toggled by adding the `dark` class on <html> (see useTheme). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Change the brand here and every component follows.
+ * Use them in classes as `bg-surface`, `text-muted`, `border-border`, `bg-primary`, ...
+ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: var(--app-primary);
+  --color-primary-hover: var(--app-primary-hover);
+  --color-primary-foreground: #ffffff;
+
+  --color-background: var(--app-background);
+  --color-surface: var(--app-surface);
+  --color-surface-muted: var(--app-surface-muted);
+  --color-border: var(--app-border);
+  --color-foreground: var(--app-foreground);
+  --color-muted: var(--app-muted);
+
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+}
+
+:root {
+  --app-primary: #4f46e5;
+  --app-primary-hover: #4338ca;
+  --app-background: #f8fafc;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f1f5f9;
+  --app-border: #e2e8f0;
+  --app-foreground: #0f172a;
+  --app-muted: #64748b;
+}
+
+.dark {
+  --app-primary: #818cf8;
+  --app-primary-hover: #6366f1;
+  --app-background: #0b1120;
+  --app-surface: #111827;
+  --app-surface-muted: #1f2937;
+  --app-border: #273244;
+  --app-foreground: #e5e7eb;
+  --app-muted: #94a3b8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Minimal Markdown styling for AI responses */
+@layer components {
+  .markdown > * + * {
+    margin-top: 0.6em;
+  }
+  .markdown ul {
+    @apply list-disc pl-5;
+  }
+  .markdown ol {
+    @apply list-decimal pl-5;
+  }
+  .markdown code {
+    @apply rounded bg-surface-muted px-1 py-0.5 text-[0.85em];
+  }
+  .markdown pre {
+    @apply overflow-x-auto rounded-lg bg-surface-muted p-3;
+  }
+  .markdown pre code {
+    @apply bg-transparent p-0;
+  }
+  .markdown h1,
+  .markdown h2,
+  .markdown h3 {
+    @apply font-semibold;
+  }
+  .markdown a {
+    @apply text-primary underline;
+  }
+}
