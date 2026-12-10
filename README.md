@@ -1,7 +1,7 @@
-# Hodhod (هدهد): an autonomous, personalized learning platform
+# Fahemny (فهّمني): an autonomous, personalized learning platform
 
 An Arabic-first learning assistant for Egyptian Grade 4 students (Mathematics and Social Studies),
-built for the AI Hackathon, Track 2 (Agentic AI). Hodhod, a hoopoe tutor, diagnoses the
+built for the AI Hackathon, Track 2 (Agentic AI). Fahemny, a friendly tutor character, diagnoses the
 misconception behind a wrong answer, retrieves the curriculum, picks an interactive activity,
 verifies the content and updates the learner's mastery, in a continuous teach → assess → adapt loop.
 

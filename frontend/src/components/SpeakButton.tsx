@@ -36,8 +36,8 @@ export function SpeakButton({ text, className }: { text: Text; className?: strin
       onClick={toggle}
       aria-pressed={speaking}
       className={cn(
-        'inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-nile/40 bg-nile-wash px-3.5',
-        'text-base font-bold text-nile-ink hover:border-nile',
+        'inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-brand-wash px-3.5',
+        'text-base font-bold text-brand-ink hover:bg-lavender',
         className,
       )}
     >

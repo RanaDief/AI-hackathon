@@ -82,8 +82,8 @@ const copy = {
 
 const messages = {
   hello: {
-    ar: 'أهلًا يا {name}! أنا هدهد. هيا نبدأ بسؤال صغير.',
-    en: "Hi {name}! I'm Hodhod. Let's start with a little question.",
+    ar: 'أهلًا يا {name}! أنا فهّمني. هيا نبدأ بسؤال صغير.',
+    en: "Hi {name}! I'm Fahemny. Let's start with a little question.",
   },
   praise: [
     { ar: 'أحسنت يا {name}! إجابة رائعة.', en: 'Well done, {name}! Great answer.' },

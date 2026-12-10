@@ -34,13 +34,13 @@ export function PizzaPie({
 }) {
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
-      <circle cx="60" cy="60" r="56" fill="#e9a23b" />
+      <circle cx="60" cy="60" r="56" fill="#d88935" />
       {Array.from({ length: parts }, (_, i) => (
         <path
           key={i}
           d={slicePath(60, 60, 50, i, parts)}
-          fill={i < shaded ? '#e2553e' : '#ffd166'}
-          stroke="#b86e1c"
+          fill={i < shaded ? '#8062e8' : '#ffd25e'}
+          stroke="#fff8e6"
           strokeWidth="2"
         />
       ))}
@@ -68,8 +68,8 @@ export function PartsBar({
           width={width}
           height="60"
           rx="4"
-          fill={i < shaded ? '#2e9e62' : '#e2f5ea'}
-          stroke="#1f7a49"
+          fill={i < shaded ? '#8062e8' : '#eee9fc'}
+          stroke="#5f43cf"
           strokeWidth="2.5"
         />
       ))}
@@ -82,19 +82,19 @@ export function Compass({ className }: { className?: string }) {
   const label = (ar: string, en: string) => t({ ar, en })
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
-      <circle cx="60" cy="60" r="44" fill="#fff" stroke="#1b2559" strokeWidth="3" />
+      <circle cx="60" cy="60" r="44" fill="#fff" stroke="#201a27" strokeWidth="3" />
       <path d="M60 22 L68 60 L60 56 L52 60 Z" fill="#d63a6f" />
-      <path d="M60 98 L68 60 L60 64 L52 60 Z" fill="#4b5584" />
+      <path d="M60 98 L68 60 L60 64 L52 60 Z" fill="#6b6470" />
       <text x="60" y="13" textAnchor="middle" fontSize="13" fontWeight="800" fill="#d63a6f">
         {label('ش', 'N')}
       </text>
-      <text x="60" y="117" textAnchor="middle" fontSize="13" fontWeight="800" fill="#1b2559">
+      <text x="60" y="117" textAnchor="middle" fontSize="13" fontWeight="800" fill="#201a27">
         {label('ج', 'S')}
       </text>
-      <text x="113" y="64" textAnchor="middle" fontSize="13" fontWeight="800" fill="#1b2559">
+      <text x="113" y="64" textAnchor="middle" fontSize="13" fontWeight="800" fill="#201a27">
         {label('ق', 'E')}
       </text>
-      <text x="7" y="64" textAnchor="middle" fontSize="13" fontWeight="800" fill="#1b2559">
+      <text x="7" y="64" textAnchor="middle" fontSize="13" fontWeight="800" fill="#201a27">
         {label('غ', 'W')}
       </text>
     </svg>

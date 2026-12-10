@@ -21,9 +21,11 @@ export function LessonPage() {
     <div>
       <Link
         to="/learn"
-        className="mb-4 inline-flex min-h-11 items-center gap-1 rounded-full pe-3 text-lg font-bold text-ink-soft hover:text-ink"
+        className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-sheet py-1 ps-1 pe-4 text-lg font-bold shadow-[var(--shadow-card)] hover:bg-brand-wash"
       >
-        <ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true" />
+        <span className="grid size-9 place-items-center rounded-full bg-canvas">
+          <ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true" />
+        </span>
         {t(ui.backToLessons)}
       </Link>
       {/* A new navigation (even to the same lesson) starts a fresh session. */}

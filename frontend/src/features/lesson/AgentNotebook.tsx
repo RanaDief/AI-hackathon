@@ -21,11 +21,11 @@ import { ui } from '@/i18n/strings'
 import { cn } from '@/lib/cn'
 
 const stepStyle: Record<TraceStepKind, { icon: LucideIcon; label: Text; tone: string }> = {
-  observe: { icon: Eye, label: ui.stepObserve, tone: 'bg-nile-wash text-nile-ink' },
+  observe: { icon: Eye, label: ui.stepObserve, tone: 'bg-brand-wash text-brand-ink' },
   diagnose: { icon: Stethoscope, label: ui.stepDiagnose, tone: 'bg-hibiscus-wash text-hibiscus' },
   update: { icon: TrendingUp, label: ui.stepUpdate, tone: 'bg-leaf-wash text-leaf-ink' },
-  plan: { icon: Route, label: ui.stepPlan, tone: 'bg-mango-wash text-[#8a5a00]' },
-  retrieve: { icon: BookOpen, label: ui.stepRetrieve, tone: 'bg-nile-wash text-nile-ink' },
+  plan: { icon: Route, label: ui.stepPlan, tone: 'bg-mango-wash text-mango-ink' },
+  retrieve: { icon: BookOpen, label: ui.stepRetrieve, tone: 'bg-mint-wash text-leaf-ink' },
   verify: { icon: ShieldCheck, label: ui.stepVerify, tone: 'bg-leaf-wash text-leaf-ink' },
 }
 
@@ -39,10 +39,10 @@ function Evidence({ item }: { item: RetrievedChunk }) {
   const { locale, t } = useLocale()
   const { chunk } = item
   return (
-    <figure className="mt-2 rounded-xl border border-ink/10 bg-white/80 p-3 text-sm">
+    <figure className="mt-2 rounded-2xl bg-canvas p-3 text-sm">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-2 font-bold">
         <span>{t(chunk.objective)}</span>
-        <span className="text-xs font-semibold text-nile-ink">
+        <span className="shrink-0 rounded-full bg-brand-wash px-2 text-xs font-semibold text-brand-ink">
           {t(formatText(ui.relevance, { score: Math.round(item.score * 100) }))}
         </span>
       </figcaption>
@@ -105,7 +105,7 @@ function Step({ step }: { step: TraceStep }) {
 }
 
 /**
- * "Hodhod's notebook": the agent's reasoning trace for each turn, newest first. This is what
+ * "Fahemny's notebook": the agent's reasoning trace for each turn, newest first. This is what
  * makes the autonomous loop visible to teachers, parents and reviewers.
  */
 export function AgentNotebook({ turns }: { turns: TutorTurn[] }) {
@@ -114,13 +114,12 @@ export function AgentNotebook({ turns }: { turns: TutorTurn[] }) {
   const newestFirst = [...turns].reverse()
 
   return (
-    <aside
-      className="lined-page overflow-hidden rounded-[var(--radius-sheet)] border-2 border-ink/10"
-      aria-labelledby="notebook-title"
-    >
-      <div className="flex items-center justify-between gap-3 border-b-2 border-ink/10 bg-sheet/70 px-5 py-3">
+    <aside className="sheet overflow-hidden" aria-labelledby="notebook-title">
+      <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3.5 text-white">
         <div className="flex items-center gap-2">
-          <NotebookPen className="size-6 text-hibiscus" aria-hidden="true" />
+          <span className="grid size-9 place-items-center rounded-xl bg-white/10">
+            <NotebookPen className="size-5 text-mango" aria-hidden="true" />
+          </span>
           <h2 id="notebook-title" className="text-xl font-extrabold">
             {t(ui.notebookTitle)}
           </h2>
@@ -130,7 +129,7 @@ export function AgentNotebook({ turns }: { turns: TutorTurn[] }) {
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="notebook-body"
-          className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-bold whitespace-nowrap text-ink-soft hover:bg-paper"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-bold whitespace-nowrap text-white/75 hover:bg-white/10 hover:text-white"
         >
           {t(open ? ui.notebookHide : ui.notebookShow)}
           <ChevronDown
@@ -141,12 +140,14 @@ export function AgentNotebook({ turns }: { turns: TutorTurn[] }) {
       </div>
 
       {open && (
-        <div id="notebook-body" className="max-h-[70vh] overflow-y-auto ps-12 pe-5 py-4">
+        <div id="notebook-body" className="max-h-[70vh] overflow-y-auto px-5 py-4">
           <p className="text-sm text-ink-soft">{t(ui.notebookIntro)}</p>
           <ol className="mt-3 space-y-5">
             {newestFirst.map((turn, index) => (
               <li key={turn.id} className={cn(index === 0 && 'animate-pop')}>
-                <p className="mb-2 text-xs font-bold text-hibiscus">{t(turnLabel[turn.trigger])}</p>
+                <p className="mb-2 inline-flex rounded-full bg-orchid-wash px-2.5 py-0.5 text-xs font-bold text-[#8a2d96]">
+                  {t(turnLabel[turn.trigger])}
+                </p>
                 <ol className={cn('space-y-3', index > 0 && 'opacity-70')}>
                   {turn.trace.map((step, stepIndex) => (
                     <Step key={`${turn.id}-${stepIndex}`} step={step} />

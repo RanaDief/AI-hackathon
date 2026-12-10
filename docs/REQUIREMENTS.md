@@ -1,7 +1,7 @@
-# Hodhod — Requirements (Phase 1 demo)
+# Fahemny — Requirements (Phase 1 demo)
 
 Derived from the project proposal *Autonomous AI-Powered Personalized Interactive Learning
-Platform* (Track 2 — Agentic AI). Hodhod (هدهد, the hoopoe) is the tutor character children see.
+Platform* (Track 2 — Agentic AI). Fahemny (فهّمني, "help me understand") is the tutor character children see.
 
 The Phase 1 demo is a **proof of concept**: the adaptive teaching loop runs for real in the
 browser (a deterministic, rule-based agent), while curriculum excerpts, assessment items and
@@ -43,13 +43,13 @@ Priority: **M** = must have for the demo, **S** = should have, **F** = future (o
 | FR-14 | **Personalise**: prefer check questions that match the learner's interests (football, animals, food). | S |
 | FR-15 | **Verify** before display: curriculum grounding, deterministic maths check, age suitability, educator review status. Content that fails is withheld. | M |
 | FR-16 | **Update**: rule-based mastery per concept (0–100%) and misconception counts. | M |
-| FR-17 | Show the agent's reasoning trace ("Hodhod's notebook") beside the lesson. | M |
+| FR-17 | Show the agent's reasoning trace ("Fahemny's notebook") beside the lesson. | M |
 | FR-18 | The loop ends after at most 3 checks; unresolved confusion is flagged for a teacher. | M |
 
 ### Progress and oversight
 | ID | Requirement | P |
 |---|---|---|
-| FR-20 | Progress page: mastery per concept, what Hodhod noticed, recent activity. | M |
+| FR-20 | Progress page: mastery per concept, what Fahemny noticed, recent activity. | M |
 | FR-21 | Progress persists between visits (browser storage in the demo, SQLite later). | M |
 | FR-22 | Grown-ups corner: consent toggles (voice, saving progress, sharing with teacher), data inventory, data deletion. | M |
 | FR-23 | Teacher review queue for content flagged by the verifier, with approve / keep hidden. | S |

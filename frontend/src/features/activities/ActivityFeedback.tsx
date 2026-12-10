@@ -35,13 +35,13 @@ export function ActivityFeedback({ status, onCheck, onDone }: ActivityFeedbackPr
         {status.kind !== 'idle' && t(status.text)}
       </p>
       {status.kind === 'success' ? (
-        <PressButton variant="mango" size="lg" onClick={onDone} className="animate-pop">
+        <PressButton variant="primary" size="lg" onClick={onDone} className="animate-pop">
           <Check className="size-6" aria-hidden="true" />
           {t(ui.done)}
         </PressButton>
       ) : (
         onCheck && (
-          <PressButton variant="nile" size="lg" onClick={onCheck}>
+          <PressButton variant="dark" size="lg" onClick={onCheck}>
             {t(ui.checkMyWork)}
           </PressButton>
         )

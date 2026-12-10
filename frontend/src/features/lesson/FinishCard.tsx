@@ -23,7 +23,7 @@ export function FinishCard({ decision, lessonId, starsEarned }: FinishCardProps)
 
   return (
     <section className="flex flex-col items-center py-4 text-center" aria-labelledby="finish-title">
-      <div className="flex gap-1 text-mango" aria-hidden="true">
+      <div className="flex gap-1 text-mango-deep" aria-hidden="true">
         {[0, 1, 2].map((i) => (
           <Star
             key={i}
@@ -38,19 +38,19 @@ export function FinishCard({ decision, lessonId, starsEarned }: FinishCardProps)
       <p className="mt-2 max-w-prose text-lg text-ink-soft">
         {t(mastered ? ui.finishMasteredBody : ui.finishPracticeBody)}
       </p>
-      <p className="mt-4 rounded-full bg-mango-wash px-4 py-1.5 text-lg font-bold">
+      <p className="mt-4 rounded-full bg-mango-wash px-4 py-1.5 text-lg font-bold text-mango-ink">
         {t(formatText(ui.sessionStars, { count: starsEarned }))}
       </p>
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         {nextIsNew && (
-          <PressLink to={`/learn/${recommended.id}`} variant="mango" size="lg">
+          <PressLink to={`/learn/${recommended.id}`} variant="primary" size="lg">
             {t(formatText(ui.nextLesson, { title: recommended.title }))}
           </PressLink>
         )}
         {!mastered && (
           // Same URL, new history entry: the lesson page restarts on every navigation.
-          <PressLink to={`/learn/${lessonId}`} variant="nile" size="lg">
+          <PressLink to={`/learn/${lessonId}`} variant="dark" size="lg">
             <RotateCcw className="size-5" aria-hidden="true" />
             {t(ui.practiceAgain)}
           </PressLink>

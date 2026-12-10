@@ -3,7 +3,7 @@ import { lessonOrder, lessons } from '@/data/lessons'
 import type { Lesson, StudentState } from '@/domain/types'
 
 /**
- * Which lesson Hodhod suggests on the home screen: unfinished practice first, then the first
+ * Which lesson Fahemny suggests on the home screen: unfinished practice first, then the first
  * lesson not yet mastered, in curriculum order.
  */
 export function recommendLesson(state: StudentState): Lesson {
