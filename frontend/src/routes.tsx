@@ -1,24 +1,29 @@
 import type { RouteObject } from 'react-router'
 
-import { AppLayout } from '@/components/layout/AppLayout'
-import { ChatPage } from '@/pages/ChatPage'
-import { ComponentsPage } from '@/pages/ComponentsPage'
-import { DashboardPage } from '@/pages/DashboardPage'
+import { AppShell } from '@/components/AppShell'
+import { RequireStudent } from '@/components/RequireStudent'
+import { GrownUpsPage } from '@/pages/GrownUpsPage'
+import { HomePage } from '@/pages/HomePage'
+import { LessonPage } from '@/pages/LessonPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import { SettingsPage } from '@/pages/SettingsPage'
-import { WorkflowsPage } from '@/pages/WorkflowsPage'
+import { ProgressPage } from '@/pages/ProgressPage'
+import { WelcomePage } from '@/pages/WelcomePage'
 
-/** App routes. Keep in sync with `config/navigation.ts`. */
 export const routes: RouteObject[] = [
   {
     path: '/',
-    element: <AppLayout />,
+    element: <AppShell />,
     children: [
-      { index: true, element: <DashboardPage /> },
-      { path: 'chat', element: <ChatPage /> },
-      { path: 'workflows', element: <WorkflowsPage /> },
-      { path: 'components', element: <ComponentsPage /> },
-      { path: 'settings', element: <SettingsPage /> },
+      { index: true, element: <WelcomePage /> },
+      {
+        element: <RequireStudent />,
+        children: [
+          { path: 'learn', element: <HomePage /> },
+          { path: 'learn/:lessonId', element: <LessonPage /> },
+          { path: 'progress', element: <ProgressPage /> },
+        ],
+      },
+      { path: 'grown-ups', element: <GrownUpsPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
