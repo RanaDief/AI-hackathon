@@ -120,8 +120,8 @@ export function createSeedReviewQueue(): ReviewItem[] {
         en: 'Omar still swaps numerator and denominator after 3 checks',
       },
       detail: {
-        ar: 'أوقف هدهد الدرس واقترح أن يراجع المعلم الفكرة مع عمر وجهًا لوجه.',
-        en: 'Hodhod paused the lesson and suggests a teacher goes over it with Omar in person.',
+        ar: 'أوقف فهّمني الدرس واقترح أن يراجع المعلم الفكرة مع عمر وجهًا لوجه.',
+        en: 'Fahemny paused the lesson and suggests a teacher goes over it with Omar in person.',
       },
       status: 'pending',
     },

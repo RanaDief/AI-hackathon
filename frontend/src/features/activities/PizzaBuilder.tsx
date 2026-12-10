@@ -96,7 +96,7 @@ export function PizzaBuilder({ target, showLabels, onComplete }: PizzaBuilderPro
     <div>
       <div className="flex flex-wrap items-center justify-center gap-3 text-xl font-bold">
         <span>{t(copy.goal)}</span>
-        <span className="rounded-2xl bg-mango-wash px-4 py-2 text-3xl text-ink">
+        <span className="rounded-2xl bg-mango px-4 py-2 text-3xl text-ink">
           <FractionView value={target} />
         </span>
       </div>
@@ -108,7 +108,7 @@ export function PizzaBuilder({ target, showLabels, onComplete }: PizzaBuilderPro
           role="group"
           aria-label={t(copy.slices)}
         >
-          <circle cx="120" cy="120" r="114" fill="#e9a23b" />
+          <circle cx="120" cy="120" r="114" fill="#d88935" />
           {Array.from({ length: slices }, (_, i) => {
             const isPicked = picked.has(i)
             return (
@@ -121,10 +121,10 @@ export function PizzaBuilder({ target, showLabels, onComplete }: PizzaBuilderPro
                 tabIndex={solved ? -1 : 0}
                 onClick={() => toggleSlice(i)}
                 onKeyDown={(event) => onSliceKey(event, i)}
-                className="cursor-pointer outline-none transition-[fill] focus-visible:stroke-nile-ink focus-visible:[stroke-width:5]"
-                fill={isPicked ? '#e2553e' : '#ffd166'}
-                stroke="#b86e1c"
-                strokeWidth="3"
+                className="cursor-pointer outline-none transition-[fill] focus-visible:stroke-ink focus-visible:[stroke-width:5]"
+                fill={isPicked ? '#8062e8' : '#ffd25e'}
+                stroke="#fff8e6"
+                strokeWidth="4"
               />
             )
           })}
@@ -137,7 +137,7 @@ export function PizzaBuilder({ target, showLabels, onComplete }: PizzaBuilderPro
               onClick={() => changeSlices(-1)}
               disabled={solved || slices <= MIN_SLICES}
               aria-label={t(copy.fewer)}
-              className="grid size-14 place-items-center rounded-full border-2 border-b-4 border-ink/25 bg-sheet disabled:opacity-40"
+              className="grid size-14 place-items-center rounded-2xl bg-brand-wash text-brand-ink hover:bg-lavender disabled:opacity-40"
             >
               <Minus className="size-6" aria-hidden="true" />
             </button>
@@ -152,16 +152,16 @@ export function PizzaBuilder({ target, showLabels, onComplete }: PizzaBuilderPro
               onClick={() => changeSlices(1)}
               disabled={solved || slices >= MAX_SLICES}
               aria-label={t(copy.more)}
-              className="grid size-14 place-items-center rounded-full border-2 border-b-4 border-ink/25 bg-sheet disabled:opacity-40"
+              className="grid size-14 place-items-center rounded-2xl bg-brand-wash text-brand-ink hover:bg-lavender disabled:opacity-40"
             >
               <Plus className="size-6" aria-hidden="true" />
             </button>
           </div>
           <p className="text-base text-ink-soft">{t(copy.slices)}</p>
 
-          <div className="flex items-center gap-4 rounded-2xl border-2 border-dashed border-ink/20 px-5 py-3">
+          <div className="flex items-center gap-4 rounded-[1.25rem] bg-canvas px-5 py-3">
             <span className="text-base text-ink-soft">{t(copy.yourFraction)}</span>
-            <FractionView value={current} className="text-4xl text-hibiscus" />
+            <FractionView value={current} className="text-4xl text-brand-ink" />
             {showLabels && (
               <span className="flex flex-col gap-3 text-sm text-ink-soft">
                 <span>{t(copy.taken)}</span>

@@ -45,7 +45,9 @@ export function ActivityView({
   const { t } = useLocale()
   return (
     <section aria-labelledby={`a-${activity.id}`}>
-      <p className="text-base font-bold text-nile-ink">{t(ui.activityLabel)}</p>
+      <p className="inline-flex rounded-full bg-brand-wash px-3.5 py-1 text-base font-bold text-brand-ink">
+        {t(ui.activityLabel)}
+      </p>
       <h2 id={`a-${activity.id}`} className="mt-1 text-2xl font-extrabold sm:text-3xl">
         {t(activity.title)}
       </h2>

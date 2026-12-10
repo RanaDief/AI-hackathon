@@ -1,32 +1,53 @@
 @import 'tailwindcss';
 
 /*
- * Hodhod design tokens: an Egyptian squared school notebook drawn with coloured pencils.
- * Use as `bg-paper`, `text-ink`, `bg-mango`, `text-nile-ink`, ...
+ * Fahemny design tokens, taken from the "المعلّم الذكي للأطفال" template: soft lavender and
+ * butter-yellow cards, a purple brand colour, an orchid accent and near-black ink.
+ * Use as `bg-canvas`, `text-ink`, `bg-brand`, `text-brand-ink`, `bg-lavender`, ...
  */
 @theme {
-  --font-sans: 'Baloo Bhaijaan 2', 'Segoe UI', Tahoma, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Alexandria', 'Segoe UI', Tahoma, ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #f3f8ff;
-  --color-grid: #dce8f8;
+  --color-canvas: #f4f3f7;
+  --color-paper: #f4f6f7;
   --color-sheet: #ffffff;
-  --color-ink: #1b2559;
-  --color-ink-soft: #4b5584;
-  --color-nile: #12a4b6;
-  --color-nile-ink: #0b6f7d;
-  --color-nile-wash: #dff4f6;
-  --color-mango: #ffb627;
-  --color-mango-deep: #d48a00;
-  --color-mango-wash: #fff3d6;
-  --color-hibiscus: #d63a6f;
-  --color-hibiscus-wash: #fde7ef;
-  --color-leaf: #2e9e62;
-  --color-leaf-ink: #1f7a49;
-  --color-leaf-wash: #e2f5ea;
+  --color-ink: #201a27;
+  --color-ink-soft: #6b6470;
+  --color-night: #17111c;
+
+  /* Brand purple. `brand-ink` is the darker shade used for text on light backgrounds (AA). */
+  --color-brand: #8062e8;
+  --color-brand-ink: #5f43cf;
+  --color-brand-wash: #eee9fc;
+  --color-lavender: #d7c8f5;
+  --color-lavender-deep: #cdbcf3;
+  --color-orchid: #e58af0;
+  --color-orchid-wash: #f8e4fb;
+
+  --color-mango: #ffdf72;
+  --color-mango-deep: #d9a21b;
+  --color-mango-ink: #7a5a00;
+  --color-mango-wash: #fff3c4;
+  --color-butter: #ffeba3;
+  --color-mint: #9de4d7;
+  --color-mint-wash: #dcf5f0;
+
+  --color-hibiscus: #c2366b;
+  --color-hibiscus-wash: #fde7f0;
+  --color-leaf: #2d9d69;
+  --color-leaf-ink: #1c704c;
+  --color-leaf-wash: #d8f5e7;
   --color-sand: #f6d9a8;
-  --color-margin: #f08aa8;
+
+  /* Arabic glyphs with shadda and dots need more room than Latin at display sizes. */
+  --text-3xl--line-height: 1.4;
+  --text-4xl--line-height: 1.35;
+  --text-5xl--line-height: 1.3;
+  --text-6xl--line-height: 1.25;
 
   --radius-sheet: 1.75rem;
+  --shadow-card: 0 6px 22px rgb(42 30 58 / 0.06);
+  --shadow-lift: 0 14px 34px rgb(56 38 76 / 0.16);
 }
 
 @layer base {
@@ -37,57 +58,63 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-canvas font-sans text-ink antialiased;
     font-size: 1.125rem;
-    line-height: 1.6;
-    /* The squared notebook page. */
+    line-height: 1.65;
     background-image:
-      linear-gradient(var(--color-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-    background-size: 28px 28px;
+      radial-gradient(circle at 12% 6%, #f1dff3 0, transparent 32%),
+      radial-gradient(circle at 88% 92%, #dcd1f5 0, transparent 36%);
+    background-attachment: fixed;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-nile-ink);
+    outline: 3px solid var(--color-brand-ink);
     outline-offset: 3px;
+  }
+
+  mark {
+    @apply rounded-md bg-mango px-1.5 text-ink;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 }
 
 @layer components {
-  /* A sheet of paper laid on the notebook. */
+  /* A white card on the canvas. */
   .sheet {
-    @apply rounded-[var(--radius-sheet)] border-2 border-ink/10 bg-sheet;
+    @apply rounded-[var(--radius-sheet)] bg-sheet shadow-[var(--shadow-card)];
   }
 
-  /* Hodhod's notebook: a lined page with a pink margin rule on the start side. */
-  .lined-page {
-    background-color: #fffdf7;
-    background-image:
-      linear-gradient(
-        to var(--margin-side, right),
-        transparent 2.25rem,
-        var(--color-margin) 2.25rem,
-        var(--color-margin) calc(2.25rem + 2px),
-        transparent calc(2.25rem + 2px)
-      ),
-      repeating-linear-gradient(transparent 0 31px, #cfe0f3 31px 32px);
+  /* Purple-to-orchid hero panel, as on the template's tutor banner. */
+  .hero-gradient {
+    background: linear-gradient(135deg, #d986ee 0%, #9a70ed 100%);
   }
 
-  [dir='rtl'] .lined-page {
-    --margin-side: left;
+  /* Soft ring decoration in the corner of a hero panel. */
+  .hero-ring {
+    @apply pointer-events-none absolute rounded-full border-[28px] border-white/10;
+  }
+
+  /* Gradient fill used for progress bars. */
+  .bar-gradient {
+    background: linear-gradient(90deg, #8264e9, #db82ea);
+  }
+
+  [dir='rtl'] .bar-gradient {
+    background: linear-gradient(270deg, #8264e9, #db82ea);
   }
 }
 
-@keyframes crest-wiggle {
+@keyframes star-wiggle {
   0%,
   100% {
-    transform: rotate(0deg);
+    transform: rotate(0deg) scale(1);
   }
   30% {
-    transform: rotate(-8deg);
+    transform: rotate(-12deg) scale(1.08);
   }
   60% {
-    transform: rotate(6deg);
+    transform: rotate(10deg) scale(1.04);
   }
 }
 
@@ -108,10 +135,16 @@
   }
 }
 
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 .animate-crest {
-  transform-origin: 50% 100%;
+  transform-origin: 50% 50%;
   transform-box: fill-box;
-  animation: crest-wiggle 0.9s ease-in-out 2;
+  animation: star-wiggle 0.9s ease-in-out 2;
 }
 
 .animate-pop {
@@ -122,10 +155,15 @@
   animation: water-flow 1.2s linear infinite;
 }
 
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-crest,
   .animate-pop,
-  .animate-water {
+  .animate-water,
+  .animate-float {
     animation: none;
   }
 }

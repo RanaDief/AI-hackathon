@@ -11,12 +11,17 @@ const levels: Record<
   MasteryLevel,
   { icon: typeof Sprout; label: Text; tone: string; bar: string }
 > = {
-  new: { icon: Sprout, label: ui.levelNew, tone: 'bg-sand/60 text-[#7a4f12]', bar: 'bg-[#d9a54a]' },
+  new: {
+    icon: Sprout,
+    label: ui.levelNew,
+    tone: 'bg-mango-wash text-mango-ink',
+    bar: 'bg-mango-deep',
+  },
   growing: {
     icon: Leaf,
     label: ui.levelGrowing,
-    tone: 'bg-nile-wash text-nile-ink',
-    bar: 'bg-nile',
+    tone: 'bg-brand-wash text-brand-ink',
+    bar: 'bar-gradient',
   },
   mastered: {
     icon: Flower2,
@@ -57,7 +62,7 @@ export function MasteryBar({ value, label }: { value: number | undefined; label:
   return (
     <div className="flex items-center gap-3">
       <div
-        className="h-4 flex-1 overflow-hidden rounded-full bg-ink/10"
+        className="h-3 flex-1 overflow-hidden rounded-full bg-canvas"
         role="progressbar"
         aria-label={label}
         aria-valuemin={0}

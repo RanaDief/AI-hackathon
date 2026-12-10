@@ -30,7 +30,7 @@ export function QuestionCard({ item, answered, onAnswer }: QuestionCardProps) {
 
   return (
     <section aria-labelledby={`q-${item.id}`}>
-      <p className="text-base font-bold text-nile-ink">
+      <p className="inline-flex rounded-full bg-mango px-3.5 py-1 text-base font-bold">
         {t(item.role === 'diagnostic' ? ui.questionDiagnostic : ui.questionCheck)}
       </p>
       <h2 id={`q-${item.id}`} className="mt-1 text-2xl leading-snug font-extrabold sm:text-3xl">
@@ -58,11 +58,12 @@ export function QuestionCard({ item, answered, onAnswer }: QuestionCardProps) {
                 disabled={answered !== undefined}
                 aria-pressed={chosen}
                 className={cn(
-                  'relative flex min-h-16 items-center justify-center gap-3 rounded-2xl border-2 border-b-[5px] px-4 py-3',
-                  'text-xl font-bold transition-[transform,border-width] duration-75',
-                  'enabled:active:translate-y-[3px] enabled:active:border-b-2',
+                  'relative flex min-h-16 items-center justify-center gap-3 rounded-[1.25rem] border-2 px-4 py-3',
+                  'text-xl font-bold transition-[transform,border-color,background-color] duration-100',
+                  'enabled:active:scale-[0.98]',
                   isFraction ? 'min-h-28' : 'justify-start text-start',
-                  state === 'idle' && 'border-ink/20 bg-sheet enabled:hover:border-nile',
+                  state === 'idle' &&
+                    'border-ink/10 bg-sheet enabled:hover:border-brand enabled:hover:bg-brand-wash/50',
                   state === 'idle' && answered && 'opacity-60',
                   state === 'right' && 'border-leaf bg-leaf-wash text-leaf-ink',
                   state === 'wrong' && 'border-hibiscus bg-hibiscus-wash text-hibiscus',

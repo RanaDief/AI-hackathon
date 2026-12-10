@@ -115,7 +115,7 @@ export function NileLifeMap({ activeZones, villagesNeeded, onComplete }: NileLif
             fill="transparent"
             className={cn(
               'cursor-pointer outline-none hover:fill-white/25',
-              'focus-visible:fill-white/30 focus-visible:stroke-nile-ink focus-visible:[stroke-width:4]',
+              'focus-visible:fill-white/30 focus-visible:stroke-brand-ink focus-visible:[stroke-width:4]',
             )}
           />
         ))}
@@ -151,7 +151,7 @@ export function NileLifeMap({ activeZones, villagesNeeded, onComplete }: NileLif
               <path
                 d="M2 11 L12 2 L22 11 Z"
                 fill="#d63a6f"
-                stroke="#1b2559"
+                stroke="#201a27"
                 strokeWidth="2"
                 strokeLinejoin="round"
               />
@@ -161,10 +161,10 @@ export function NileLifeMap({ activeZones, villagesNeeded, onComplete }: NileLif
                 width="16"
                 height="12"
                 fill="#fff"
-                stroke="#1b2559"
+                stroke="#201a27"
                 strokeWidth="2"
               />
-              <rect x="10" y="15" width="5" height="8" fill="#1b2559" />
+              <rect x="10" y="15" width="5" height="8" fill="#201a27" />
             </g>
           </g>
         ))}

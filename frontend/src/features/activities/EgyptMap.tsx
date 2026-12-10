@@ -49,9 +49,9 @@ export function EgyptMap({ children, label }: { children?: ReactNode; label: str
       <path d={DELTA_EAST} stroke="#12a4b6" strokeWidth="4" fill="none" strokeLinecap="round" />
       {/* Compass */}
       <g transform="translate(40 330)">
-        <circle r="22" fill="#fff" stroke="#1b2559" strokeWidth="2" />
+        <circle r="22" fill="#fff" stroke="#201a27" strokeWidth="2" />
         <path d="M0 -16 L6 0 L-6 0 Z" fill="#d63a6f" />
-        <path d="M0 16 L6 0 L-6 0 Z" fill="#4b5584" />
+        <path d="M0 16 L6 0 L-6 0 Z" fill="#6b6470" />
         <text y="-26" textAnchor="middle" fontSize="12" fontWeight="800" fill="#d63a6f">
           {t({ ar: 'الشمال', en: 'North' })}
         </text>

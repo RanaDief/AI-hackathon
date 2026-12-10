@@ -9,7 +9,7 @@ describe('app', () => {
   it('starts on the welcome screen in Arabic, right to left', async () => {
     renderApp({ locale: 'ar' })
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'تعلّم مع هدهد' }),
+      await screen.findByRole('heading', { level: 1, name: 'تعلّم مع فهّمني' }),
     ).toBeInTheDocument()
     expect(document.documentElement.dir).toBe('rtl')
     expect(document.documentElement.lang).toBe('ar')
@@ -19,7 +19,9 @@ describe('app', () => {
     const user = userEvent.setup()
     renderApp({ locale: 'ar' })
     await user.click(await screen.findByRole('button', { name: 'Switch to English' }))
-    expect(screen.getByRole('heading', { level: 1, name: 'Learn with Hodhod' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Learn with Fahemny' }),
+    ).toBeInTheDocument()
     expect(document.documentElement.dir).toBe('ltr')
   })
 
@@ -29,7 +31,7 @@ describe('app', () => {
     await user.click(await screen.findByRole('button', { name: /Omar/ }))
     expect(router.state.location.pathname).toBe('/learn')
     expect(screen.getByRole('heading', { level: 1, name: 'Hi, Omar!' })).toBeInTheDocument()
-    expect(screen.getByText('Hodhod suggests')).toBeInTheDocument()
+    expect(screen.getByText('Fahemny suggests')).toBeInTheDocument()
   })
 
   it('sends learner pages back to the welcome screen when nobody is picked', async () => {
@@ -59,7 +61,7 @@ describe('lesson flow', () => {
     await user.click(screen.getByRole('button', { name: '8/3' }))
     expect(screen.getByText(/Not this time, and that is okay/)).toBeInTheDocument()
 
-    const notebook = screen.getByRole('complementary', { name: "Hodhod's notebook" })
+    const notebook = screen.getByRole('complementary', { name: "Fahemny's notebook" })
     expect(
       within(notebook).getByText(/Likely misconception: "Swaps numerator and denominator"/),
     ).toBeInTheDocument()

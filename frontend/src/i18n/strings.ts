@@ -2,21 +2,27 @@ import type { Text } from '@/domain/types'
 
 /** Interface copy. Content copy (lessons, questions) lives in `src/data`. */
 export const ui = {
-  appName: { ar: 'هدهد', en: 'Hodhod' },
-  tagline: { ar: 'تعلّم مع هدهد', en: 'Learn with Hodhod' },
+  appName: { ar: 'فهّمني', en: 'Fahemny' },
+  appSubtitle: { ar: 'مدرّسك الذكي', en: 'Your smart tutor' },
+  /** Followed by the highlighted app name: "تعلّم مع فهّمني". */
+  taglineLead: { ar: 'تعلّم مع', en: 'Learn with' },
   switchLanguage: { ar: 'English', en: 'العربية' },
   switchLanguageLabel: { ar: 'Switch to English', en: 'التبديل إلى العربية' },
 
+  navStart: { ar: 'البداية', en: 'Start' },
   navLessons: { ar: 'الدروس', en: 'Lessons' },
   navProgress: { ar: 'تقدّمي', en: 'My progress' },
   navGrownUps: { ar: 'للكبار', en: 'Grown-ups' },
   switchLearner: { ar: 'تغيير المتعلم', en: 'Switch learner' },
   stars: { ar: 'نجمة', en: 'stars' },
 
+  welcomeKicker: { ar: 'أهلًا بك في مغامرة التعلّم', en: 'Welcome to a learning adventure' },
+  welcomeCta: { ar: 'هيا نبدأ', en: "Let's start" },
   welcomeTitle: { ar: 'من سيتعلّم اليوم؟', en: 'Who is learning today?' },
+  welcomeSubtitle: { ar: 'اختر شخصيتك لتكمل رحلتك.', en: 'Pick your character to carry on.' },
   welcomeIntro: {
-    ar: 'هدهد يشرح الدروس بالألعاب والقصص، ويغيّر طريقته حسب ما تحتاجه أنت.',
-    en: 'Hodhod teaches lessons with games and stories, and changes the way it teaches to fit you.',
+    ar: 'فهّمني يشرح الدروس بالألعاب والقصص، ويغيّر طريقته حسب ما تحتاجه أنت.',
+    en: 'Fahemny teaches lessons with games and stories, and changes the way it teaches to fit you.',
   },
   syntheticNote: {
     ar: 'هذه نسخة تجريبية بمتعلمين خياليين، ولا تُجمع أي بيانات عن أطفال حقيقيين.',
@@ -29,8 +35,14 @@ export const ui = {
 
   homeGreeting: { ar: 'أهلًا يا {name}!', en: 'Hi, {name}!' },
   homeIntro: { ar: 'اختر درسًا لنبدأ.', en: 'Pick a lesson to start.' },
-  suggested: { ar: 'هدهد يقترح', en: 'Hodhod suggests' },
+  suggested: { ar: 'فهّمني يقترح', en: 'Fahemny suggests' },
   playLesson: { ar: 'ابدأ', en: 'Start' },
+  bannerCta: { ar: 'هيا نتعلّم', en: "Let's learn" },
+  statsTitle: { ar: 'إنجازاتي', en: 'My achievements' },
+  statsMastered: { ar: 'مهارات أتقنتها', en: 'Skills mastered' },
+  statsActivities: { ar: 'أنشطة أنهيتها', en: 'Activities done' },
+  mySubjects: { ar: 'موادّي', en: 'My subjects' },
+  lessonsMastered: { ar: 'أتقنت {done} من {total} دروس', en: '{done} of {total} lessons mastered' },
   comingSoon: { ar: 'قريبًا', en: 'Coming soon' },
   grade4: { ar: 'الصف الرابع', en: 'Grade 4' },
 
@@ -39,7 +51,7 @@ export const ui = {
   levelMastered: { ar: 'أتقنتها', en: 'Got it!' },
 
   backToLessons: { ar: 'كل الدروس', en: 'All lessons' },
-  hodhodSays: { ar: 'هدهد يقول', en: 'Hodhod says' },
+  tutorSays: { ar: 'فهّمني يقول', en: 'Fahemny says' },
   listen: { ar: 'استمع', en: 'Listen' },
   stopListening: { ar: 'إيقاف', en: 'Stop' },
   chooseAnswer: { ar: 'اختر إجابة', en: 'Choose an answer' },
@@ -60,8 +72,8 @@ export const ui = {
 
   finishMasteredTitle: { ar: 'رائع! أتقنت الدرس', en: 'Amazing! You got it' },
   finishMasteredBody: {
-    ar: 'فهمت الفكرة وأجبت في سياق جديد. هدهد فخور بك.',
-    en: 'You understood the idea and answered it in a new situation. Hodhod is proud of you.',
+    ar: 'فهمت الفكرة وأجبت في سياق جديد. فهّمني فخور بك.',
+    en: 'You understood the idea and answered it in a new situation. Fahemny is proud of you.',
   },
   finishPracticeTitle: { ar: 'عمل جميل اليوم', en: 'Nice work today' },
   finishPracticeBody: {
@@ -71,10 +83,10 @@ export const ui = {
   nextLesson: { ar: 'الدرس التالي: {title}', en: 'Next lesson: {title}' },
   practiceAgain: { ar: 'تدرّب مرة أخرى', en: 'Practise again' },
 
-  notebookTitle: { ar: 'دفتر هدهد', en: "Hodhod's notebook" },
+  notebookTitle: { ar: 'دفتر فهّمني', en: "Fahemny's notebook" },
   notebookIntro: {
-    ar: 'كيف يفكر هدهد ويقرر خطوته التالية.',
-    en: 'How Hodhod thinks and picks the next step.',
+    ar: 'كيف يفكر فهّمني ويقرر خطوته التالية.',
+    en: 'How Fahemny thinks and picks the next step.',
   },
   notebookShow: { ar: 'إظهار', en: 'Show' },
   notebookHide: { ar: 'إخفاء', en: 'Hide' },
@@ -95,11 +107,20 @@ export const ui = {
   demoExcerpt: { ar: 'مقتطف توضيحي للعرض', en: 'Illustrative demo excerpt' },
 
   progressTitle: { ar: 'تقدّمي', en: 'My progress' },
+  progressIntro: { ar: 'كل خطوة صغيرة تصنع فرقًا.', en: 'Every small step makes a difference.' },
+  progressOverall: { ar: 'تقدّم عام', en: 'Overall' },
+  progressCheer: { ar: 'أحسنت يا {name}!', en: 'Well done, {name}!' },
+  progressCheerBody: {
+    ar: 'فهّمني يتابع كل مهارة ويختار لك النشاط المناسب.',
+    en: 'Fahemny follows every skill and picks the right activity for you.',
+  },
+  progressMastery: { ar: 'إتقان المهارات', en: 'Skill mastery' },
+  progressRecommend: { ar: 'توصية فهّمني', en: "Fahemny's tip" },
   progressStars: { ar: 'مجموع نجومك', en: 'Your stars' },
-  progressNoticed: { ar: 'أشياء لاحظها هدهد', en: 'Things Hodhod noticed' },
+  progressNoticed: { ar: 'أشياء لاحظها فهّمني', en: 'Things Fahemny noticed' },
   progressNothingNoticed: {
-    ar: 'لم يلاحظ هدهد أي التباس بعد. ابدأ درسًا لنتعلم معًا!',
-    en: 'Hodhod has not noticed any mix-ups yet. Start a lesson to learn together!',
+    ar: 'لم يلاحظ فهّمني أي التباس بعد. ابدأ درسًا لنتعلم معًا!',
+    en: 'Fahemny has not noticed any mix-ups yet. Start a lesson to learn together!',
   },
   progressRecent: { ar: 'آخر ما فعلته', en: 'What you did lately' },
   progressNoActivity: { ar: 'لا يوجد نشاط بعد.', en: 'Nothing here yet.' },
@@ -122,8 +143,8 @@ export const ui = {
 
   grownUpsTitle: { ar: 'ركن الكبار', en: "Grown-ups' corner" },
   grownUpsIntro: {
-    ar: 'للآباء والمعلمين: تحكّم في المشاركة والبيانات، وراجع ما أوقفه هدهد.',
-    en: 'For parents and teachers: control participation and data, and review what Hodhod held back.',
+    ar: 'للآباء والمعلمين: تحكّم في المشاركة والبيانات، وراجع ما أوقفه فهّمني.',
+    en: 'For parents and teachers: control participation and data, and review what Fahemny held back.',
   },
   aboutDemoTitle: { ar: 'عن هذه النسخة التجريبية', en: 'About this demo' },
   aboutDemoBody: {

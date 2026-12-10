@@ -80,7 +80,7 @@ export interface TutorTurn {
   trigger: 'start' | 'answer' | 'activity'
   correct?: boolean
   misconceptionId?: MisconceptionId
-  /** What Hodhod says to the child. */
+  /** What Fahemny says to the child. */
   message: Text
   trace: TraceStep[]
   decision: Decision

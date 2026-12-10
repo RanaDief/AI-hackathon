@@ -113,14 +113,14 @@ export function NileJourney({ route, showArrows, onComplete }: NileJourneyProps)
               aria-pressed={done}
               onClick={() => tap(id)}
               onKeyDown={(event) => onKey(event, id)}
-              className="cursor-pointer outline-none [&:focus-visible>circle]:stroke-nile-ink [&:focus-visible>circle]:[stroke-width:5]"
+              className="cursor-pointer outline-none [&:focus-visible>circle]:stroke-brand-ink [&:focus-visible>circle]:[stroke-width:5]"
             >
               <circle
                 cx={stop.x}
                 cy={stop.y}
                 r="13"
                 fill={done ? '#2e9e62' : '#fff'}
-                stroke="#1b2559"
+                stroke="#201a27"
                 strokeWidth="3"
               />
               <text
@@ -129,7 +129,7 @@ export function NileJourney({ route, showArrows, onComplete }: NileJourneyProps)
                 textAnchor="end"
                 fontSize="15"
                 fontWeight="800"
-                fill="#1b2559"
+                fill="#201a27"
                 paintOrder="stroke"
                 stroke="#fff"
                 strokeWidth="4"

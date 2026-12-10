@@ -1,4 +1,4 @@
-# Frontend: Hodhod (هدهد) learning demo
+# Frontend: Fahemny (فهّمني) learning website
 
 An Arabic-first, child-friendly proof of concept for the *Autonomous AI-Powered Personalized
 Interactive Learning Platform*. Requirements are in [docs/REQUIREMENTS.md](../docs/REQUIREMENTS.md).
@@ -18,12 +18,12 @@ npm run build      # production bundle in dist/
 
 1. Pick a learner (all synthetic). **Omar** loves football and tends to swap numerator and
    denominator; **Salma** is strong in maths but unsure about the Nile; **Mariam** starts fresh.
-2. Open *Fractions: parts of a whole* and pick **8/3**. Hodhod diagnoses the swap, cites the
-   (demo) textbook page, picks the pizza activity and shows every step in *Hodhod's notebook*.
+2. Open *Fractions: parts of a whole* and pick **8/3**. Fahemny diagnoses the swap, cites the
+   (demo) textbook page, picks the pizza activity and shows every step in *Fahemny's notebook*.
 3. Finish the pizza, then get a check question themed on the learner's interest. Get it wrong
-   again and Hodhod simplifies or revisits a prerequisite; a third miss stops the lesson and
+   again and Fahemny simplifies or revisits a prerequisite; a third miss stops the lesson and
    sends it to the teacher review queue.
-4. *My progress* shows mastery growing from seed to flower and what Hodhod noticed.
+4. *My progress* shows mastery growing from seed to flower and what Fahemny noticed.
 5. *Grown-ups* (behind a small multiplication question) has consent toggles, data deletion,
    the teacher review queue and *Reset demo*.
 
@@ -45,12 +45,12 @@ src/
 ├── store/            # App state (learners, consent, review queue), saved to localStorage
 ├── i18n/             # Locale context, UI copy (ar/en), text formatting with Arabic digits
 ├── features/
-│   ├── lesson/       # Lesson session hook, question card, Hodhod's notebook, finish card
+│   ├── lesson/       # Lesson session hook, question card, Fahemny's notebook, finish card
 │   └── activities/   # Pizza builder, equal-parts sorter, Nile journey, Nile life map
-├── components/       # App shell, Hodhod mascot, buttons, fraction visuals, mastery badges
+├── components/       # App shell (sidebar / bottom nav), Fahemny mascot, buttons, fraction visuals, mastery badges
 ├── pages/            # One file per route
 ├── lib/              # storage, speech, geometry, cn(); apiClient/sseClient for the backend
-└── index.css         # Design tokens: squared-notebook paper and coloured-pencil palette
+└── index.css         # Design tokens from the "المعلّم الذكي للأطفال" template (Alexandria, purple/orchid/butter)
 ```
 
 ## Adding content

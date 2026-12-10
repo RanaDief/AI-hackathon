@@ -1,4 +1,4 @@
-import { RotateCcw, ShieldAlert, Trash2 } from 'lucide-react'
+import { HeartHandshake, RotateCcw, ShieldAlert, Trash2 } from 'lucide-react'
 import { useId, useState, type FormEvent } from 'react'
 
 import { PressButton } from '@/components/PressButton'
@@ -31,8 +31,11 @@ function GrownUpGate({ onPass }: { onPass: () => void }) {
   }
 
   return (
-    <form onSubmit={submit} className="sheet mx-auto max-w-md p-6 text-center sm:p-8">
-      <h1 className="text-3xl font-extrabold">{t(ui.gateTitle)}</h1>
+    <form onSubmit={submit} className="sheet mx-auto mt-6 max-w-md p-6 text-center sm:p-8">
+      <span className="mx-auto grid size-16 place-items-center rounded-[1.4rem] bg-lavender text-brand-ink">
+        <HeartHandshake className="size-8" aria-hidden="true" />
+      </span>
+      <h1 className="mt-3 text-3xl font-extrabold">{t(ui.gateTitle)}</h1>
       <label htmlFor={inputId} className="mt-4 block text-xl font-bold">
         {t(formatText(ui.gateQuestion, { a, b }))}
       </label>
@@ -47,7 +50,7 @@ function GrownUpGate({ onPass }: { onPass: () => void }) {
         }}
         aria-invalid={wrong}
         aria-describedby={wrong ? `${inputId}-error` : undefined}
-        className="mt-3 h-14 w-40 rounded-2xl border-2 border-ink/20 bg-sheet text-center text-2xl font-bold focus:border-nile-ink"
+        className="mt-3 h-14 w-40 rounded-2xl border-2 border-ink/10 bg-canvas text-center text-2xl font-bold focus:border-brand"
         lang={locale}
       />
       {wrong && (
@@ -55,7 +58,7 @@ function GrownUpGate({ onPass }: { onPass: () => void }) {
           {t(ui.gateWrong)}
         </p>
       )}
-      <PressButton type="submit" variant="nile" className="mt-5 w-40">
+      <PressButton type="submit" variant="dark" className="mt-5 w-40">
         {t(ui.gateSubmit)}
       </PressButton>
     </form>
@@ -84,8 +87,8 @@ function Toggle({
       <span
         aria-hidden="true"
         className={cn(
-          'relative h-8 w-14 shrink-0 rounded-full transition-colors peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-nile-ink',
-          checked ? 'bg-leaf' : 'bg-ink/25',
+          'relative h-8 w-14 shrink-0 rounded-full transition-colors peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-ink',
+          checked ? 'bg-brand' : 'bg-ink/20',
         )}
       >
         <span
@@ -125,16 +128,21 @@ export function GrownUpsPage() {
 
   return (
     <div>
-      <h1 className="text-4xl font-extrabold sm:text-5xl">{t(ui.grownUpsTitle)}</h1>
-      <p className="mt-2 max-w-2xl text-xl text-ink-soft">{t(ui.grownUpsIntro)}</p>
+      <section className="relative overflow-hidden rounded-[2rem] bg-lavender-deep p-6 sm:p-8">
+        <span className="hero-ring -end-14 -top-14 size-44" aria-hidden="true" />
+        <h1 className="relative text-4xl font-extrabold sm:text-5xl">{t(ui.grownUpsTitle)}</h1>
+        <p className="relative mt-2 max-w-2xl text-xl">{t(ui.grownUpsIntro)}</p>
+      </section>
       <p role="status" className="mt-3 min-h-7 text-lg font-bold text-leaf-ink">
         {notice && t(notice)}
       </p>
 
-      <div className="mt-4 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:items-start">
         <section className="sheet p-6" aria-labelledby="review">
           <h2 id="review" className="flex items-center gap-2 text-2xl font-extrabold">
-            <ShieldAlert className="size-6 text-hibiscus" aria-hidden="true" />
+            <span className="grid size-10 place-items-center rounded-xl bg-hibiscus-wash">
+              <ShieldAlert className="size-5 text-hibiscus" aria-hidden="true" />
+            </span>
             {t(ui.reviewTitle)}
           </h2>
           {state.reviews.length === 0 ? (
@@ -142,7 +150,7 @@ export function GrownUpsPage() {
           ) : (
             <ul className="mt-4 space-y-4">
               {state.reviews.map((review) => (
-                <li key={review.id} className="rounded-2xl border-2 border-ink/10 p-4">
+                <li key={review.id} className="rounded-[1.25rem] bg-canvas p-4">
                   <p className="text-sm text-ink-soft">
                     <time dateTime={review.createdAt}>
                       {dateFormat.format(new Date(review.createdAt))}
@@ -154,7 +162,7 @@ export function GrownUpsPage() {
                   {review.status === 'pending' ? (
                     <div className="mt-3 flex flex-wrap gap-2">
                       <PressButton
-                        variant="nile"
+                        variant="dark"
                         onClick={() =>
                           dispatch({
                             type: 'resolve-review',
@@ -179,7 +187,7 @@ export function GrownUpsPage() {
                       </PressButton>
                     </div>
                   ) : (
-                    <p className="mt-3 inline-block rounded-full bg-ink/5 px-3 py-1 text-sm font-bold">
+                    <p className="mt-3 inline-block rounded-full bg-sheet px-3 py-1 text-sm font-bold">
                       {t(review.status === 'approved' ? ui.reviewApproved : ui.reviewHidden)}
                     </p>
                   )}
@@ -194,7 +202,7 @@ export function GrownUpsPage() {
             <h2 id="consent" className="text-2xl font-extrabold">
               {t(ui.consentTitle)}
             </h2>
-            <div className="mt-3 divide-y-2 divide-ink/5">
+            <div className="mt-3 divide-y divide-ink/10">
               {consentRows.map((row) => (
                 <Toggle
                   key={row.key}
