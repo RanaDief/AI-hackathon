@@ -1,0 +1,11 @@
+{
+  "math": [
+    {
+      "page_number": 11,
+      "find": "One Milliard place.",
+      "replace": "One Billion place.",
+      "reason": "Compared OCR output with the visible Learning Targets text on the original PDF page."
+    }
+  ],
+  "social_studies": []
+}

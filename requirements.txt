@@ -1,0 +1,13 @@
+pydantic>=2.6,<3
+sympy>=1.12
+python-dotenv>=1
+pytest>=8
+langgraph>=0.2,<1
+pymupdf>=1.24
+pypdf>=5
+chromadb>=0.5,<2
+Pillow>=10
+# Optional model/provider integrations (install when enabling them):
+# sentence-transformers>=3  # required to load BAAI/bge-m3 weights
+# google-genai>=1
+# azure-cognitiveservices-speech>=1.40

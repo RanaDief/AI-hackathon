@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+chroma_db/
+*.db
+.pytest_cache/
+
+data/sources/
+data/chroma/
+data/curriculum/review/chroma/
+data/curriculum/review/*.jsonl
+data/curriculum/source_extracts/
+data/*.sqlite3
+data/curriculum/*.jsonl
