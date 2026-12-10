@@ -2,13 +2,16 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import { App } from '@/App'
-import { ThemeProvider } from '@/providers/ThemeProvider'
+import { LocaleProvider } from '@/i18n/LocaleProvider'
+import { AppProvider } from '@/store/AppProvider'
 import '@/index.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
+    <LocaleProvider>
+      <AppProvider>
+        <App />
+      </AppProvider>
+    </LocaleProvider>
   </StrictMode>,
 )

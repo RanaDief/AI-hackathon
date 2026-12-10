@@ -1,8 +1,15 @@
-# AI Hackathon — AI Automation Platform
+# Hodhod (هدهد): an autonomous, personalized learning platform
 
-A full-stack starter for building AI automation tools: a **FastAPI** backend with a pluggable AI provider layer (Claude by default) and a **React + TypeScript** UI template.
+An Arabic-first learning assistant for Egyptian Grade 4 students (Mathematics and Social Studies),
+built for the AI Hackathon, Track 2 (Agentic AI). Hodhod, a hoopoe tutor, diagnoses the
+misconception behind a wrong answer, retrieves the curriculum, picks an interactive activity,
+verifies the content and updates the learner's mastery, in a continuous teach → assess → adapt loop.
 
-> The product idea is still open. This repository gives the team a working base so we can start building features the moment the idea is chosen.
+- **Requirements:** [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)
+- **Demo walkthrough:** [frontend/README.md](frontend/README.md#demo-walkthrough)
+
+The Phase 1 demo runs the tutor loop in the browser on synthetic data; the FastAPI backend
+with its Claude provider layer is in place for the next phase.
 
 ## Repository layout
 

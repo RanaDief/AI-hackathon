@@ -1,20 +1,18 @@
-import { Compass } from 'lucide-react'
-import { useNavigate } from 'react-router'
-
-import { Button, EmptyState } from '@/components/ui'
+import { Hodhod } from '@/components/Hodhod'
+import { PressLink } from '@/components/PressButton'
+import { useLocale } from '@/i18n/localeContext'
+import { ui } from '@/i18n/strings'
 
 export function NotFoundPage() {
-  const navigate = useNavigate()
+  const { t } = useLocale()
   return (
-    <EmptyState
-      icon={Compass}
-      title="Page not found"
-      description="The page you are looking for does not exist."
-      action={
-        <Button variant="secondary" onClick={() => navigate('/')}>
-          Back to dashboard
-        </Button>
-      }
-    />
+    <div className="flex flex-col items-center py-10 text-center">
+      <Hodhod mood="thinking" className="size-36" />
+      <h1 className="mt-4 text-4xl font-extrabold">{t(ui.notFoundTitle)}</h1>
+      <p className="mt-2 text-xl text-ink-soft">{t(ui.notFoundBody)}</p>
+      <PressLink to="/" className="mt-6">
+        {t(ui.goHome)}
+      </PressLink>
+    </div>
   )
 }
